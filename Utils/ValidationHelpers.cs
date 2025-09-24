@@ -14,9 +14,21 @@ namespace CorePracticeMiddleware.Utils
 
         public static bool IsPhone(string phone)
         {
-            if (string.IsNullOrWhiteSpace(phone)) return false;
-            var digits = new string(phone.Where(char.IsDigit).ToArray());
-            return phoneDigits.IsMatch(digits);
+            if (string.IsNullOrWhiteSpace(phone))
+                return false;
+
+            // Remove spaces, dashes, parentheses
+            string cleaned = Regex.Replace(phone, @"[\s\-\(\)]", "");
+
+            // Must be all digits
+            if (!Regex.IsMatch(cleaned, @"^\d+$"))
+                return false;
+
+            // Optional: reasonable length check
+            if (cleaned.Length < 6 || cleaned.Length > 15)
+                return false;
+
+            return true;
         }
 
         public static bool TryParseDate(string s, out DateTime dt)
