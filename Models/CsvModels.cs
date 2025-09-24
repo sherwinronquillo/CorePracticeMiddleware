@@ -1,4 +1,4 @@
-﻿namespace CorePracticeMigration.Models
+﻿namespace CorePracticeMiddleware.Models
 {
     public class PatientCsv
     {
